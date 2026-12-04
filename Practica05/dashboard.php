@@ -24,6 +24,10 @@ if (!isset($_SESSION["id"])) {
         <?php echo htmlspecialchars($_SESSION["nombre"]); ?>
     </p>
 
+    <a href="usuarios.php">Ver usuarios</a>
+
+    <br><br>
+
     <a href="logout.php">Cerrar sesión</a>
 
 </body>
