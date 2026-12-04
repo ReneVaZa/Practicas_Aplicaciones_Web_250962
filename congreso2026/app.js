@@ -19,57 +19,27 @@
   // Programa oficial completo (44 actividades de script.js adaptadas a app.js)
   const CATALOG = [
     // Lunes 23 de noviembre
-    { catId: 'm01', day: '2026-11-23', type: 'conferencia', time: '09:00 – 10:00 hrs', place: 'Virtual', title: 'De las Palabras a la Inteligencia Artificial: PLN en Español', speaker: 'Dr. Víctor Giovanni Morales Trujillo' },
     { catId: 'm02', day: '2026-11-23', type: 'conferencia', time: '10:00 – 11:00 hrs', place: 'Virtual', title: 'Innovación digital con Inteligencia Artificial responsable e inclusiva: sesgos algorítmicos, transparencia y representación equitativa', speaker: 'Dra. Yenny Villuendas-Rey' },
     { catId: 'm03', day: '2026-11-23', type: 'conferencia', time: '11:00 – 12:00 hrs', place: 'Virtual', title: 'No se acabó el futuro: cómo trabajar con IA, LLMs y agentes sin quedarte atrás', speaker: 'Mtra. Erika Vilches González' },
     { catId: 'm04', day: '2026-11-23', type: 'conferencia', time: '13:00 – 14:00 hrs', place: 'Virtual', title: 'Hackeando Mentes: La ingeniería Social y su impacto en México', speaker: 'MGTI. Ricardo Luis Ignacio Sánchez' },
-    { catId: 'm05', day: '2026-11-23', type: 'conferencia', time: '14:00 – 15:00 hrs', place: 'Virtual', title: 'Ask Me Anything: Pregunta lo que quieras a un Ex-Googler y emprendedor en IA Responsable', speaker: 'Dr. Héctor Pérez-Urbina' },
     { catId: 'm06', day: '2026-11-23', type: 'conferencia', time: '15:00 – 16:00 hrs', place: 'Virtual', title: 'IA en entornos de desarrollo reales', speaker: 'Ing. Irving Jahir Ramirez Flores' },
-    { catId: 'm07', day: '2026-11-23', type: 'conferencia', time: '16:00 – 17:00 hrs', place: 'Virtual', title: 'Multimodal Architecture for Mobile Robot Navigation Combining Natural Language Commands and Learning from Demonstration', speaker: 'Mtro. Alexander Agudelo Cardenas' },
-    { catId: 'm08', day: '2026-11-23', type: 'conferencia', time: '17:00 – 18:00 hrs', place: 'Virtual', title: 'Análisis de datos para la toma de decisiones estratégicas', speaker: 'Dra. Lesly Katherin Herrera Riveros' },
 
     // Martes 24 de noviembre
-    { catId: 't01', day: '2026-11-24', type: 'magistral', time: '09:00 – 10:00 hrs', place: 'Cancha techada', title: 'Que nadie robe tu sonrisa', speaker: 'Paco de las empanadas' },
-    { catId: 't02', day: '2026-11-24', type: 'taller', time: '09:00 – 13:00 hrs', place: 'Laboratorio 1', title: 'Construcciones de aplicaciones Web modernas con Django y MySQL', speaker: 'Dr. Franco Rojas López' },
     { catId: 't03', day: '2026-11-24', type: 'taller', time: '09:00 – 12:00 hrs', place: 'Laboratorio 2', title: 'Uso de GitHub para control de versiones y manejo de código', speaker: 'I.T.I.C. Luis Alberto Flores Velázquez' },
-    { catId: 't04', day: '2026-11-24', type: 'taller', time: '09:00 – 12:00 hrs', place: 'Laboratorio 3', title: 'Máster class de robótica con IA', speaker: 'Dr. Omar Arturo Dominguez Ramírez' },
-    { catId: 't05', day: '2026-11-24', type: 'taller', time: '09:00 – 12:00 hrs', place: 'Laboratorio 4', title: 'Fundamentos de DFMA para la innovación', speaker: 'Dr. Eduardo Alvarado Santos' },
-    { catId: 't06', day: '2026-11-24', type: 'taller', time: '09:00 – 12:00 hrs', place: 'Laboratorio 6', title: 'Inkscape - diseño Gráfico Vectorial', speaker: 'M.T.I. Ricardo Luna Santos' },
-    { catId: 't07', day: '2026-11-24', type: 'taller', time: '12:00 – 15:00 hrs', place: 'Laboratorio 6', title: 'Anatomía de una idea: Un recorrido por el proceso creativo de la ilustración', speaker: 'Lic. Fernanda Flores Negrete' },
-    { catId: 't08', day: '2026-11-24', type: 'taller', time: '13:00 – 17:00 hrs', place: 'Laboratorio de idiomas', title: 'Programar es lo fácil, lo difícil es entender qué quiere el cliente', speaker: 'Ing. Daniel Abinadab Arista Romero' },
-    { catId: 't09', day: '2026-11-24', type: 'taller', time: '13:00 – 17:00 hrs', place: 'Laboratorio 1', title: 'Evitando el desvelo: Armando tu infraestructura segura y disponible', speaker: 'Ing. Iván Ernesto López Flores' },
-    { catId: 't10', day: '2026-11-24', type: 'taller', time: '13:00 – 17:00 hrs', place: 'Laboratorio 3', title: 'Error 500: tic, tac, $$', speaker: 'Ing. Noé Aguilar Farias' },
-    { catId: 't11', day: '2026-11-24', type: 'taller', time: '13:00 – 17:00 hrs', place: 'Laboratorio 4', title: 'De Junior a Arquitecto de Software', speaker: 'Ing. Luis Alejandro Gómez Santillán' },
-
     // Miércoles 25 de noviembre
-    { catId: 'w01', day: '2026-11-25', type: 'conferencia', time: '09:00 – 09:50 hrs', place: 'Centro Cultural Xicotepec', title: 'Análisis de la marcha humana basado en inteligencia artificial y ambientes virtuales', speaker: 'Dr. Juan Carlos González Islas' },
     { catId: 'w02', day: '2026-11-25', type: 'conferencia', time: '09:50 – 10:40 hrs', place: 'Centro Cultural Xicotepec', title: 'Estado Actual de la Inteligencia Artificial', speaker: 'Dr. Felix Agustín Castro Espinoza' },
     { catId: 'w03', day: '2026-11-25', type: 'conferencia', time: '10:40 – 11:30 hrs', place: 'Centro Cultural Xicotepec', title: 'Conectar, proteger y evolucionar: seguridad informática en la era de la inteligencia artificial', speaker: 'Ing. Sergio Cruz Molina' },
     { catId: 'w04', day: '2026-11-25', type: 'conferencia', time: '12:00 – 12:50 hrs', place: 'Centro Cultural Xicotepec', title: 'Machine Learning: aplicaciones en la salud', speaker: 'Dra. Abril Valeria Uriarte Arcia' },
     { catId: 'w05', day: '2026-11-25', type: 'conferencia', time: '12:50 – 13:40 hrs', place: 'Centro Cultural Xicotepec', title: 'La transición hacia el diagnóstico Médico Aumentado por IA', speaker: 'Dr. Antonio Alarcón Paredes' },
-    { catId: 'w06', day: '2026-11-25', type: 'conferencia', time: '13:40 – 14:30 hrs', place: 'Centro Cultural Xicotepec', title: 'Descifrando el sueño: El impacto de la Inteligencia Artificial en la Apnea Obstructiva', speaker: 'Dr. Elías Jesús Ventura Molina' },
-
     // Jueves 26 de noviembre
-    { catId: 'j01', day: '2026-11-26', type: 'taller', time: '07:00 – 11:00 hrs', place: 'Laboratorio 3', title: 'Conociendo BigQuery y SQL en la nube', speaker: 'Ing. Ángel Iván Pérez Morales' },
-    { catId: 'j02', day: '2026-11-26', type: 'taller', time: '08:00 – 10:00 hrs', place: 'Laboratorio 1', title: 'Ingeniería de Prompts y LLMs: Integración de Modelos de Lenguaje Avanzados en Aplicaciones con Python I', speaker: 'M.C.I.C. Alan Carlos Curiel Consuelos; M.C.C. Antonello Garibaldi Rodríguez; D.C.C. Emmanuel Alejandro Ruiz Fonseca' },
     { catId: 'j03', day: '2026-11-26', type: 'magistral', time: '09:00 hrs', place: 'Cancha techada', title: 'Construyendo tu ventaja desde cero', speaker: 'Adolfo Lazzari' },
-    { catId: 'j04', day: '2026-11-26', type: 'taller', time: '08:00 – 10:00 hrs', place: 'Laboratorio 2', title: 'De los Datos a la Predicción: Construcción de Modelos de Machine Learning con Scikit-Learn I', speaker: 'D.C.C. Gerardo Acevedo Sánchez; D.C.C. Rodolfo Salgado Rivera; Dr. Cornelio Yáñez Márquez' },
-    { catId: 'j05', day: '2026-11-26', type: 'taller', time: '11:00 – 13:00 hrs', place: 'Laboratorio 1', title: 'Ingeniería de Prompts y LLMs: Integración de Modelos de Lenguaje Avanzados en Aplicaciones con Python II', speaker: 'M.C.I.C. Alan Carlos Curiel Consuelos; M.C.C. Antonello Garibaldi Rodríguez; D.C.C. Emmanuel Alejandro Ruiz Fonseca' },
-    { catId: 'j06', day: '2026-11-26', type: 'taller', time: '11:00 – 13:00 hrs', place: 'Laboratorio 2', title: 'De los Datos a la Predicción: Construcción de Modelos de Machine Learning con Scikit-Learn II', speaker: 'D.C.C. Gerardo Acevedo Sánchez; D.C.C. Rodolfo Salgado Rivera; Dr. Cornelio Yáñez Márquez' },
-    { catId: 'j07', day: '2026-11-26', type: 'taller', time: '13:00 – 17:00 hrs', place: 'Laboratorio 2', title: 'Pensamiento Computacional Práctico: Decisiones, Bucles y Modularidad', speaker: 'M.T.I. Cupertino Luna Trejo' },
-    { catId: 'j08', day: '2026-11-26', type: 'taller', time: '13:00 – 16:00 hrs', place: 'Laboratorio 6', title: 'Del Concepto al Prototipo: Diseño UI/UX Ágil con Inteligencia Artificial', speaker: 'Ing. Arantxa Pérez Castillo' },
-    { catId: 'j09', day: '2026-11-26', type: 'taller', time: '14:00 – 18:00 hrs', place: 'Laboratorio 1', title: 'Houston, tenemos un bug: pruebas automatizadas y observabilidad en una app real, caso de uso OrbitaKids', speaker: 'Ing. René Jesús Nochebuena Guerrero' },
 
     // Viernes 27 de noviembre
     { catId: 'v01', day: '2026-11-27', type: 'magistral', time: '09:00 – 10:30 hrs', place: 'Cancha techada', title: 'Si todo está saliendo bien, algo estás haciendo mal', speaker: 'Rafa Carbajal' },
-    { catId: 'v02', day: '2026-11-27', type: 'demostracion', time: '09:00 hrs', place: 'Cancha techada', title: '6.ª Demostración de Proyectos Integradores 2026', speaker: 'Área de Tecnologías de la Información' },
-    { catId: 'v03', day: '2026-11-27', type: 'magistral', time: '10:30 – 11:00 hrs', place: 'Cancha techada', title: 'Conferencia magistral: superación personal y trayectoria olímpica', speaker: 'Duilio Jared Carrillo González' },
     { catId: 'v04', day: '2026-11-27', type: 'magistral', time: '11:00 – 11:30 hrs', place: 'Cancha techada', title: '¿IA-tú sabes?', speaker: 'L.S.C.A. Raúl Eduardo Gonzalez Argote' },
     { catId: 'v05', day: '2026-11-27', type: 'magistral', time: '11:30 – 12:00 hrs', place: 'Cancha techada', title: 'Copilotos en el Aula: Código, Algoritmos y el Futuro de la Educación con IA', speaker: 'Ing. Fernando Alberto Aguilar Cano' },
     { catId: 'v06', day: '2026-11-27', type: 'magistral', time: '12:45 – 13:30 hrs', place: 'Cancha techada', title: '¿De qué escuela vienes?', speaker: 'I.T.I.C. Rodolfo J. Cuevas Cabrera' },
     { catId: 'v07', day: '2026-11-27', type: 'magistral', time: '13:30 – 14:15 hrs', place: 'Cancha techada', title: 'Del Código al Dato: Construyendo la Tecnología del Futuro', speaker: 'Ing. Uriel Arturo Leal Romero' },
-    { catId: 'v08', day: '2026-11-27', type: 'magistral', time: '14:15 – 15:00 hrs', place: 'Cancha techada', title: 'Más Allá del Producto: Personas, Procesos e Innovación', speaker: 'I.T.I.C. Edith Calva Pacheco' },
-    { catId: 'v09', day: '2026-11-27', type: 'magistral', time: '15:00 – 15:45 hrs', place: 'Cancha techada', title: 'Ecosistemas Digitales', speaker: 'M.B.A. Perla Salcedo Sánchez' }
   ];
 
   // Bitácora base enriquecida con el perfil de app.js y las 11 reflexiones reales de script.js
