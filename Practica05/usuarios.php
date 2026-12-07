@@ -8,7 +8,7 @@ if (!isset($_SESSION["id"])) {
 }
 
 require "conexion.php";
-
+/** @var mysqli $conexion */
 // Consultar todos los usuarios
 $sql = "SELECT id, nombre, email, status
         FROM usuarios";
@@ -38,37 +38,12 @@ $resultado = mysqli_query($conexion, $sql);
             <th>Nombre</th>
             <th>Correo</th>
             <th>Estado</th>
-            <th>Acción</th>
+            <th colspan="3">Acciones</th>
         </tr>
 
         <?php while ($usuario = mysqli_fetch_assoc($resultado)) { ?>
 
-        
-       
-        <td>
-    <a href="editar_usuario.php?id=<?php echo $usuario['id']; ?>">
-        <button type="button">Editar</button>
-    </a>
-</td>
-<td>
-    <form action="eliminar_usuario.php" method="POST">
-
-        <input
-            type="hidden"
-            name="id"
-            value="<?php echo $usuario['id']; ?>"
-        >
-
-        <button type="submit">
-            Eliminar
-        </button>
-
-    </form>
-</td>
-
-
         <tr>
-
             <td><?php echo $usuario["id"]; ?></td>
 
             <td>
@@ -80,43 +55,30 @@ $resultado = mysqli_query($conexion, $sql);
             </td>
 
             <td>
-                <?php
-                if ($usuario["status"] == 1) {
-                    echo "Activo";
-                } else {
-                    echo "Inactivo";
-                }
-                ?>
+                <?php echo ($usuario["status"] == 1) ? "Activo" : "Inactivo"; ?>
             </td>
 
             <td>
-
-                <form action="cambiar_estado.php" method="POST">
-
-                    <input
-                        type="hidden"
-                        name="id"
-                        value="<?php echo $usuario['id']; ?>"
-                    >
-
-                    <?php if ($usuario["status"] == 1) { ?>
-
-                        <button type="submit">
-                            Desactivar
-                        </button>
-
-                    <?php } else { ?>
-
-                        <button type="submit">
-                            Activar
-                        </button>
-
-                    <?php } ?>
-
-                </form>
-
+                <a href="editar_usuario.php?id=<?php echo $usuario['id']; ?>">
+                    <button type="button">Editar</button>
+                </a>
             </td>
 
+            <td>
+                <form action="cambiar_estado.php" method="POST">
+                    <input type="hidden" name="id" value="<?php echo $usuario['id']; ?>">
+                    <button type="submit">
+                        <?php echo ($usuario["status"] == 1) ? "Desactivar" : "Activar"; ?>
+                    </button>
+                </form>
+            </td>
+
+            <td>
+                <form action="eliminar_usuario.php" method="POST" onsubmit="return confirm('¿Seguro que deseas eliminar este usuario?');">
+                    <input type="hidden" name="id" value="<?php echo $usuario['id']; ?>">
+                    <button type="submit">Eliminar</button>
+                </form>
+            </td>
         </tr>
 
         <?php } ?>
