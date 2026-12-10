@@ -1,75 +1,50 @@
 <?php
+session_start();
 
-require "conexion.php";
-
-// Recibir datos del formulario
-$nombre = trim($_POST["nombre"] ?? "");
-$email = trim($_POST["email"] ?? "");
-$password = $_POST["password"] ?? "";
-$confirmar = $_POST["confirmar"] ?? "";
-
-// Validar campos vacíos
-if ($nombre == "" || $email == "" || $password == "") {
-    die("Todos los campos son obligatorios.");
+if (!isset($_SESSION['registro_valido'])) {
+    header('Location: registro.php');
+    exit;
 }
 
-// Validar correo
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    die("Correo electrónico no válido.");
+$datos = $_SESSION['registro_valido'];
+unset($_SESSION['registro_valido']);
+
+$host = 'localhost';
+$db = 'tu_base_de_datos';
+$user = 'tu_usuario';
+$pass = 'tu_password';
+
+try {
+    $pdo = new PDO(
+        "mysql:host={$host};dbname={$db};charset=utf8mb4",
+        $user,
+        $pass,
+        [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        ]
+    );
+
+    // Verifica si el correo ya existe
+    $stmt = $pdo->prepare('SELECT id FROM usuarios WHERE email = :email LIMIT 1');
+    $stmt->execute(['email' => $datos['email']]);
+
+    if ($stmt->fetch()) {
+        exit('Ese correo electrónico ya está registrado. <a href="registro.php">Volver</a>');
+    }
+
+    // Inserta el nuevo usuario
+    $insert = $pdo->prepare(
+        'INSERT INTO usuarios (nombre, email, password) VALUES (:nombre, :email, :password)'
+    );
+    $insert->execute([
+        'nombre' => $datos['nombre'],
+        'email' => $datos['email'],
+        'password' => $datos['password_hash'],
+    ]);
+
+    header('Location: index.php?registro=ok');
+    exit;
+} catch (PDOException $e) {
+    exit('Error al guardar el usuario.');
 }
-
-// Validar contraseñas
-if ($password != $confirmar) {
-    die("Las contraseñas no coinciden.");
-}
-
-// Verificar si el correo ya existe
-$sql = "SELECT id FROM usuarios WHERE email = ?";
-
-$stmt = mysqli_prepare($conexion, $sql);
-mysqli_stmt_bind_param($stmt, "s", $email);
-mysqli_stmt_execute($stmt);
-
-$resultado = mysqli_stmt_get_result($stmt);
-
-if (mysqli_num_rows($resultado) > 0) {
-    die("El correo ya está registrado.");
-}
-
-// Cifrar contraseña
-$password_segura = password_hash(
-    $password,
-    PASSWORD_DEFAULT
-);
-
-// Insertar usuario
-$sql = "INSERT INTO usuarios (nombre, email, password)
-        VALUES (?, ?, ?)";
-
-$stmt = mysqli_prepare($conexion, $sql);
-
-mysqli_stmt_bind_param(
-    $stmt,
-    "sss",
-    $nombre,
-    $email,
-    $password_segura
-);
-
-if (mysqli_stmt_execute($stmt)) {
-
-    echo "Usuario registrado correctamente.";
-
-    echo "<br><br>";
-
-    echo "<a href='index.php'>Iniciar sesión</a>";
-
-} else {
-
-    echo "Error al registrar usuario.";
-
-}
-
-mysqli_close($conexion);
-
-?>

@@ -1,50 +1,60 @@
 <?php
-
 session_start();
 
-require "conexion.php";
-/** @var mysqli $conexion */
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Location: index.php');
+    exit;
+}
 
-$email = trim($_POST["email"] ?? "");
-$password = $_POST["password"] ?? "";
+$email = trim($_POST['email'] ?? '');
+$password = $_POST['password'] ?? '';
+$_SESSION['email_login'] = $email;
 
-$sql = "SELECT id, nombre, password
-        FROM usuarios
-        WHERE email = ? AND status = 1";
+if (!filter_var($email, FILTER_VALIDATE_EMAIL) || $password === '') {
+    $_SESSION['error_login'] = 'Ingresa un correo y contraseña válidos.';
+    header('Location: index.php');
+    exit;
+}
 
-$stmt = mysqli_prepare($conexion, $sql);
-mysqli_stmt_bind_param($stmt, "s", $email);
-mysqli_stmt_execute($stmt);
+$host = 'localhost';
+$db = 'tu_base_de_datos';
+$user = 'tu_usuario';
+$pass = 'tu_password';
 
-$resultado = mysqli_stmt_get_result($stmt);
-$usuario = mysqli_fetch_assoc($resultado);
+try {
+    $pdo = new PDO(
+        "mysql:host={$host};dbname={$db};charset=utf8mb4",
+        $user,
+        $pass,
+        [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        ]
+    );
 
-$login_valido = false;
+    $stmt = $pdo->prepare(
+        'SELECT id, nombre, password FROM usuarios WHERE email = :email LIMIT 1'
+    );
+    $stmt->execute(['email' => $email]);
+    $usuario = $stmt->fetch();
 
-if ($usuario) {
-    // 1. Verificar con password_verify (usuarios nuevos)
-    if (password_verify($password, $usuario["password"])) {
-        $login_valido = true;
-    } 
-    // 2. Verificar con MD5 (usuarios insertados manualmente en SQL)
-    elseif ($usuario["password"] === md5($password)) {
-        $login_valido = true;
+    if (!$usuario || !password_verify($password, $usuario['password'])) {
+        $_SESSION['error_login'] = 'Correo o contraseña incorrectos.';
+        header('Location: index.php');
+        exit;
     }
-}
 
-if ($login_valido) {
+    // Regenera el ID de sesión para mayor seguridad
     session_regenerate_id(true);
+    unset($_SESSION['email_login']);
 
-    $_SESSION["id"] = $usuario["id"];
-    $_SESSION["nombre"] = $usuario["nombre"];
+    $_SESSION['usuario_id'] = $usuario['id'];
+    $_SESSION['usuario_nombre'] = $usuario['nombre'];
 
-    header("Location: dashboard.php");
-    exit();
-} else {
-    echo "Correo o contraseña incorrectos.";
-    echo "<br><br><a href='index.php'>Intentar de nuevo</a>";
+    header('Location: panel.php');
+    exit;
+} catch (PDOException $e) {
+    $_SESSION['error_login'] = 'Error al intentar iniciar sesión.';
+    header('Location: index.php');
+    exit;
 }
-
-mysqli_close($conexion);
-
-?>
